@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ellie-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python ellie_bot.py
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false          # Lo pondrás manualmente en el dashboard de Render
+      - key: DISCORD_TOKEN
+        sync: false          # Lo pondrás manualmente en el dashboard de Render
+    healthCheckPath: /       # Render hace ping a "/" para saber que el proceso vive
